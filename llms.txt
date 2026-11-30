@@ -1,0 +1,44 @@
+# North Pavers Hardscape
+
+> Paver and hardscape installer in Gainesville, Florida. Pool decks, walkways, driveways, back patios, outdoor kitchens, retaining walls, landscaping, concrete, deck drains, pressure washing, and sanding & sealing. Residential and commercial work; also subcontracts for builders. Motto: "Concrete Visions, Solid Realities."
+
+## Contact
+- Address: 4000 SW 47th St, Gainesville, FL 32608
+- Phone: (352) 318-4092
+- Hours (Google): Monday–Saturday 7:00 AM–5:00 PM; Sunday closed
+- Google rating: 4.9 from 43 reviews
+- Google Maps: https://www.google.com/maps/place/North+Pavers+Hardscape/@29.6171128,-82.3989449,17z
+- Facebook: https://www.facebook.com/northpavershardscaping
+- Instagram: https://www.instagram.com/northpavershardscaping/
+- YouTube: https://www.youtube.com/@northpavershardscaping
+- TikTok: https://www.tiktok.com/@north.pavers.hard
+
+## Services
+- Pool Decks: Paver and travertine decks around new and existing pools, spas and waterfalls.
+- Walkways: Front walks, garden paths and side-yard runs that tie the whole yard together.
+- Driveways: Paver driveways, plus repair work on concrete driveways.
+- Back Patios: Paver patios off the back porch, built for grilling, lounging and gathering.
+- Outdoor Kitchens: Outdoor kitchen areas listed among their specialties.
+- Retaining Walls: Retaining walls to hold grade, frame beds and shape a sloped yard.
+- Landscaping: Landscape work around the hardscape so the finished yard looks complete.
+- Concrete: Concrete work, including driveway repairs.
+- Deck Drains: Deck drains to move water off pool decks and patios.
+- Pressure Washing: Pressure washing to bring tired pavers back.
+- Sanding & Sealing: Joint sanding and sealing to lock in and protect paver surfaces.
+
+## About
+- Specialists in paver installation for residential and commercial projects; also work as subcontractors for builders (Facebook).
+- Google listing attributes: identifies as women-owned; Latino-owned; LGBTQ+ friendly; wheelchair-accessible entrance and parking; online estimates; language assistance.
+- Their original website (northpavers.com, 2025 copy) advertised free estimates.
+- No prices are published.
+
+## Pages
+- [Home](https://rgwebd.github.io/northpavers/)
+- [Services](https://rgwebd.github.io/northpavers/services.html)
+- [Pool Decks](https://rgwebd.github.io/northpavers/pool-decks.html)
+- [Driveways & Walkways](https://rgwebd.github.io/northpavers/driveways-walkways.html)
+- [Patios & Kitchens](https://rgwebd.github.io/northpavers/patios-outdoor-kitchens.html)
+- [Gallery](https://rgwebd.github.io/northpavers/gallery.html)
+- [Reviews](https://rgwebd.github.io/northpavers/reviews.html)
+- [About](https://rgwebd.github.io/northpavers/about.html)
+- [Contact](https://rgwebd.github.io/northpavers/contact.html)
