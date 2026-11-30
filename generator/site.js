@@ -9,13 +9,13 @@ function status(){const n=nowFL(),t=HOURS[n.d];let open=t&&n.m>=t[0]&&n.m<t[1],t
  if(open)txt=`Open now · until ${fmt(t[1])}`;else{let k=0,d=n.d;if(t&&n.m<t[0]){txt=`Closed · opens today at ${fmt(t[0])}`}else{do{d=(d+1)%7;k++}while(!HOURS[d]&&k<8);txt=`Closed · opens ${k===1?'tomorrow':DN[d]} at ${fmt(HOURS[d][0])}`}}
  $$('.status').forEach(s=>{s.classList.toggle('open',!!open);s.classList.toggle('closed',!open);$('.st-t',s).textContent=txt});
  $$('.hrs li').forEach(li=>li.classList.toggle('today',+li.dataset.d===n.d));
- const sa=$('.sunarc');if(sa){const sun=$('.sa-sun',sa);let f;if(t){f=(n.m-t[0])/(t[1]-t[0])}else f=-1;const night=!(f>=0&&f<=1);sa.classList.toggle('night',night);const fc=night?(f>1?1:0):f;const a=Math.PI*(1-fc);const x=160+140*Math.cos(a),y=160-140*Math.sin(a);sun.setAttribute('transform',`translate(${x.toFixed(1)} ${(night?168:y).toFixed(1)})`);sa.style.setProperty('--sa',night?(f>1?1:0):fc.toFixed(3))}
+ const sa=$('.sunarc');if(sa){const sun=$('.sa-sun',sa);let f;if(t){f=(n.m-t[0])/(t[1]-t[0])}else f=-1;const night=!(f>=0&&f<=1);sa.classList.toggle('night',night);const fc=night?(f>1?1:0):f;const a=Math.PI*(1-fc);const x=160+140*Math.cos(a),y=160-140*Math.sin(a);sun.setAttribute('transform',night?'translate(160 70)':`translate(${x.toFixed(1)} ${y.toFixed(1)})`);sa.style.setProperty('--sa',night?(f>1?1:0):fc.toFixed(3))}
 }
 status();setInterval(status,60000);
 // intro (home only, once per session)
 const intro=$('.intro');
 if(intro){let seen=false;try{seen=sessionStorage.getItem('npIntro')}catch(e){}
- if(!seen&&!RM){document.documentElement.classList.add('js-intro');document.body.classList.add('js-intro');const g=$('.in-grid',intro);const c=innerWidth<700?5:10,r=innerWidth<700?9:6;g.style.setProperty('--c',c);
+ if(!seen&&!RM){document.documentElement.classList.add('js-intro');document.body.classList.add('js-intro');const g=$('.in-grid',intro);const c=innerWidth<700?4:10,r=Math.ceil(c*2*innerHeight/innerWidth);g.style.setProperty('--c',c);
   for(let i=0;i<c*r;i++){const t=document.createElement('i');const x=i%c,y=Math.floor(i/c);t.style.transitionDelay=((x+y)*45)+'ms';t.style.setProperty('--r',((x+y)%2?-1:1)*(6+(i%5)*3)+'deg');g.appendChild(t)}
   let done=false;const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('npIntro','1')}catch(e){}intro.classList.add('out');setTimeout(()=>{intro.remove();document.body.classList.remove('js-intro');document.documentElement.classList.remove('js-intro')},1300);kick()};
   setTimeout(end,1500);intro.addEventListener('click',end);addEventListener('keydown',e=>{if(e.key==='Escape')end()},{once:true})}

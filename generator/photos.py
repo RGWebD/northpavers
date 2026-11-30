@@ -35,6 +35,8 @@ TAGS={n:t for n,_,t in P}
 BLUR={
  'g03':[(.32,.2,.42,.29)],          # worker's head (profile)
  'g09':[(.705,.425,.765,.475)],     # distant person's head
- 'g14':[(.37,.16,.95,.24)],  # roll-off container company name + phone numbers
  'f03':[(.17,.41,.26,.48)],         # truck door logo
 }
+
+# crops (fractional x0,y0,x1,y1) applied before export
+CROP={'g14':(0,.27,1,1)}  # removes the roll-off container lettering/phone numbers above the waterfall

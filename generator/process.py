@@ -1,7 +1,7 @@
 from PIL import Image, ImageFilter, ImageDraw, ImageOps
 import os,sys
 import numpy as np
-from photos import P,BLUR
+from photos import P,BLUR,CROP
 SRC='/workspace/lead-lfn8';OUT='assets/img';W='/workspace/northpavers-work'
 def fblur(im,b):
     Wd,H=im.size;x0,y0,x1,y1=[int(v) for v in (b[0]*Wd,b[1]*H,b[2]*Wd,b[3]*H)]
@@ -13,6 +13,8 @@ os.makedirs(OUT,exist_ok=True)
 for n,_,_ in P:
     im=ImageOps.exif_transpose(Image.open(f'{SRC}/{n}.jpg')).convert('RGB')
     for b in BLUR.get(n,[]): im=fblur(im,b)
+    if n in CROP:
+        c=CROP[n];im=im.crop((int(c[0]*im.width),int(c[1]*im.height),int(c[2]*im.width),int(c[3]*im.height)))
     if n in BLUR: im.save(f'{W}/blur_{n}.jpg',quality=85)
     for w in (1500,1000,600):
         if w>im.width: continue
