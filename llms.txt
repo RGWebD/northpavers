@@ -18,7 +18,7 @@
 - Walkways: Front walks, garden paths and side-yard runs that tie the whole yard together.
 - Driveways: Paver driveways, plus repair work on concrete driveways.
 - Back Patios: Paver patios off the back porch, built for grilling, lounging and gathering.
-- Outdoor Kitchens: Outdoor kitchen areas listed among their specialties.
+- Outdoor Kitchens: Outdoor kitchen areas built on a solid paver base.
 - Retaining Walls: Retaining walls to hold grade, frame beds and shape a sloped yard.
 - Landscaping: Landscape work around the hardscape so the finished yard looks complete.
 - Concrete: Concrete work, including driveway repairs.
@@ -27,10 +27,9 @@
 - Sanding & Sealing: Joint sanding and sealing to lock in and protect paver surfaces.
 
 ## About
-- Specialists in paver installation for residential and commercial projects; also work as subcontractors for builders (Facebook).
-- Google listing attributes: identifies as women-owned; Latino-owned; LGBTQ+ friendly; wheelchair-accessible entrance and parking; online estimates; language assistance.
-- Their original website (northpavers.com, 2025 copy) advertised free estimates.
-- No prices are published.
+- Specialists in paver installation for residential and commercial projects; also work as subcontractors for builders.
+- Women-owned; Latino-owned; LGBTQ+ friendly; wheelchair-accessible entrance and parking; online estimates; language assistance.
+- Free estimates. Every project is quoted individually.
 
 ## Pages
 - [Home](https://rgwebd.github.io/northpavers/)

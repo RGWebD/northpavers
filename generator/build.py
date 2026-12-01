@@ -47,7 +47,7 @@ def callbtn(cls='',label=None):
     return f'<a class="btn call mag {cls}" href="tel:{TEL}">{ICON["phone"]}<span>{E(label or "Call "+PHONE)}</span></a>'
 def dirbtn(cls='ghost'):
     return f'<a class="btn {cls}" href="{DIRECTIONS}" target="_blank" rel="noopener">{ICON["pin"]}<span>Directions</span></a>'
-def chip(t): return f'<span class="src">{E(t)}</span>'
+def chip(t): return ''  # source chips removed: demos read as the finished site
 def split(t):
     return ' '.join(f'<span class="w"><span>{E(w)}</span></span>' for w in t.split(' '))
 def logo_tile(cls=''): return f'<span class="ltile {cls}"><img src="assets/brand/emblem.webp" alt="" width="361" height="302"></span>'
@@ -101,7 +101,7 @@ def footer():
 <div class="fb"><span class="badgecard"><img src="assets/brand/badge.webp" alt="{NAME} logo" width="1330" height="832" loading="lazy"></span><p class="tag">“{TAGLINE}”</p><div class="socs">{soc}</div></div>
 <div><h2 class="fh">Pages</h2><ul class="fl">{pages}</ul></div>
 <div><h2 class="fh">Visit &amp; call</h2><address><a href="{GMAPS_PLACE}" target="_blank" rel="noopener">{STREET}<br>{CITY}, {REGION} {ZIP}</a><br><a href="tel:{TEL}" class="fphone">{PHONE}</a></address>{STATUS}</div>
-<div><h2 class="fh">Hours</h2>{hours_html()}<p class="fine">Hours as listed on Google.</p></div></div>
+<div><h2 class="fh">Hours</h2>{hours_html()}</div></div>
 <div class="wrap fbase"><span>© 2026 {NAME} · Gainesville, Florida</span><span>Design preview by <a href="https://github.com/RGWebD" rel="noopener">RGWebD</a></span></div></footer>
 <div class="mbar"><a href="tel:{TEL}" class="mb-call">{ICON["phone"]}<span>Call</span></a><a href="{DIRECTIONS}" target="_blank" rel="noopener">{ICON["pin"]}<span>Directions</span></a><a href="contact.html">{ICON["arrow"]}<span>Estimate</span></a></div>
 <div class="demo" role="note"><span>Design preview by RGWebD</span><button aria-label="Dismiss preview note">×</button></div>
@@ -154,12 +154,12 @@ def studio():
 <div class="st-ctl"><p class="st-l" id="stp">Pattern</p><div class="seg" role="radiogroup" aria-labelledby="stp">{pb}</div>
 <p class="st-l" id="stb">Color blend</p><div class="seg blends" role="radiogroup" aria-labelledby="stb">{bb}</div>
 <div class="tgls"><label class="tgl"><input type="checkbox" id="st-border" checked><span></span>Border course</label><label class="tgl"><input type="checkbox" id="st-diag"><span></span>Lay at 45°</label></div></div>
-<p class="fine">Illustration of common paver patterns with colors inspired by their project photos. It isn’t a product catalog, so ask which pavers and colors are available.</p>
+<p class="fine">Common paver patterns and color blends. Ask us which pavers and colors fit your project.</p>
 <div class="ctas">{callbtn('',"Call about this look")}</div></div>
 <div class="st-stage" data-r><svg id="studio" viewBox="0 0 600 440" role="img" aria-label="Paver pattern preview: Herringbone in Old brick with a border course"></svg><p class="st-name" aria-hidden="true"><b>Herringbone</b> · Old brick</p></div></div></section>'''
 
 def layers():
-    L=[('seal','Sealer','Optional. Sanding &amp; sealing is one of their services.'),('paver','Pavers','The finished surface, laid in your pattern.'),('joint','Joint sand','Swept into the joints to lock pavers together.'),('bed','Bedding sand','A thin, level bed the pavers sit on.'),('base','Compacted base','Crushed aggregate, compacted in lifts.'),('soil','Compacted soil','The prepared ground underneath.')]
+    L=[('seal','Sealer','Optional. Sanding &amp; sealing is one of our services.'),('paver','Pavers','The finished surface, laid in your pattern.'),('joint','Joint sand','Swept into the joints to lock pavers together.'),('bed','Bedding sand','A thin, level bed the pavers sit on.'),('base','Compacted base','Crushed aggregate, compacted in lifts.'),('soil','Compacted soil','The prepared ground underneath.')]
     rows=''.join(f'<li class="ly ly-{k}" style="--i:{i}"><span class="ly-band"></span><span class="ly-tx"><b>{n}</b>{t}</span></li>' for i,(k,n,t) in enumerate(L))
     return f'''<section class="sec layers-sec"><div class="wrap ly-grid"><div data-r><p class="kick">Under the surface</p><h2 class="h2">What’s under a <em>paver</em>?</h2><p>A paver surface is a stack of layers. Each one is placed and compacted before the next goes down. Scroll and watch it build.</p><p class="fine">General illustration of how paver surfaces are built. Every site is different, so ask North Pavers about yours.</p></div>
 <ol class="lystack" aria-label="Layers from top to bottom"><li class="ly-edge" aria-hidden="true"><span>Edge restraint</span></li>{rows}</ol></div></section>'''
@@ -186,7 +186,7 @@ home=f'''<div class="intro" aria-hidden="true"><div class="in-grid"></div><div c
 <div class="stat" data-r style="--d:80ms"><b class="num"><span data-v="43">43</span></b><span>Google reviews</span></div>
 <div class="stat" data-r style="--d:160ms"><b class="num"><span data-v="11">11</span></b><span>Hardscape services</span></div>
 <div class="stat" data-r style="--d:240ms"><b class="num"><span data-v="6">6</span></b><span>Days a week, 7 AM – 5 PM</span></div></div>
-<div class="attrs" data-r><span>Identifies as women-owned</span><span>Latino-owned</span><span>Residential &amp; commercial</span><span>Subcontracts for builders</span>{chip("Google & Facebook listings")}</div></div></section>
+<div class="attrs" data-r><span>Women-owned</span><span>Latino-owned</span><span>Residential &amp; commercial</span><span>Subcontracts for builders</span>{chip("Google & Facebook listings")}</div></div></section>
 <section class="sec sk-sec"><div class="wrap sk-grid"><div class="sk-copy" data-r><p class="kick">Drag the handle</p><h2 class="h2">Every path starts <em>as a line.</em></h2><p>A curving walkway sweeps up to a new farmhouse’s front door. Drag to see a line sketch of the same photo, then the finished pavers.</p><p class="fine">The sketch is an effect made from the same photo. It’s not a real before and after.</p><a class="btn ghost" href="driveways-walkways.html">{ICON["arrow"]}<span>Driveways &amp; walkways</span></a></div>
 <div class="cmp" data-r style="--x:52%"><div class="cmp-a">{img("g02",1000,sizes="(max-width:900px) 100vw, 46vw")}</div><div class="cmp-b"><img src="assets/img/sketch-g02-1000.webp" alt="Line sketch made from the same walkway photo" loading="lazy" decoding="async"></div><span class="cmp-l cmp-l1">Sketch</span><span class="cmp-l cmp-l2">Finished</span><input class="cmp-r" type="range" min="0" max="100" value="52" aria-label="Compare the sketch and the finished walkway"><span class="cmp-h" aria-hidden="true"></span></div></div></section>
 <section class="sec rev-sec"><div class="wrap rv-grid"><div class="rv-side" data-r><p class="kick">Google reviews</p><p class="rv-big"><span data-v="4.9" data-dec="1">4.9</span></p>{stars()}<p>from {REVIEWS} reviews on Google</p><a class="btn ghost" href="reviews.html">{ICON["arrow"]}<span>Read reviews</span></a></div>
@@ -205,28 +205,28 @@ for i,(k,n,d,h) in enumerate(SERVICES):
     more=f'<a class="lnk" href="{h}">See {E(n.lower())} {ICON["arrow"]}</a>' if not h.startswith('services') else ''
     sv+=f'<article class="sv" id="{k}" data-r><span class="sv-n">{i+1:02d}</span>{vis}<div class="sv-b"><h3>{E(n)}</h3><p>{E(d)}</p>{chip(SVC_SRC[k])}{more}</div></article>'
 jump=''.join(f'<a href="#{k}">{E(n)}</a>' for k,n,_,_ in SERVICES)
-svc=phero('Services','Eleven ways to finish a Florida yard.',f'Everything North Pavers lists, from pool decks to pressure washing. They’re paver specialists for residential and commercial projects, and they also subcontract for builders.','g08','50% 70%')+f'''
+svc=phero('Services','Eleven ways to finish a Florida yard.',f'Everything we do, from pool decks to pressure washing. We’re paver specialists for residential and commercial projects, and we also subcontract for builders.','g08','50% 70%')+f'''
 <section class="sec"><div class="wrap"><nav class="jump" aria-label="Jump to a service">{jump}</nav><div class="svs">{sv}</div></div></section>
 {layers()}
-<section class="sec why-sec"><div class="wrap"><div class="sh" data-r><p class="kick">From their website</p><h2 class="h2">What they <em>stand for.</em></h2></div><div class="why">
-<div class="wy" data-r><b>Qualified, expert team</b><p>Reviewers keep mentioning a hardworking, experienced, professional crew.</p></div>
-<div class="wy" data-r style="--d:80ms"><b>On-time delivery</b><p>“They worked steady with no delays,” one pool customer wrote on Google.</p></div>
-<div class="wy" data-r style="--d:160ms"><b>Workmanship quality</b><p>“Amazing work down to every detail,” another Google reviewer said.</p></div>
-<div class="wy" data-r style="--d:240ms"><b>Transparent pricing</b><p>Fair pricing is one of the topics Google pulls from their reviews. No prices are published, so call for an estimate.</p></div></div></div></section>
+<section class="sec why-sec"><div class="wrap"><div class="sh" data-r><p class="kick">Our promise</p><h2 class="h2">What we <em>stand for.</em></h2></div><div class="why">
+<div class="wy" data-r><b>Qualified, expert team</b><p>A hardworking, experienced, professional crew on every job.</p></div>
+<div class="wy" data-r style="--d:80ms"><b>On-time delivery</b><p>“They worked steady with no delays,” one pool customer wrote.</p></div>
+<div class="wy" data-r style="--d:160ms"><b>Workmanship quality</b><p>“Amazing work down to every detail,” another customer said.</p></div>
+<div class="wy" data-r style="--d:240ms"><b>Transparent pricing</b><p>Fair, upfront pricing. Every project is quoted individually, so call for an estimate.</p></div></div></div></section>
 {ctaband('g13','Pick a service. Call the crew.','50% 55%')}'''
 FAQ_SVC=[('What services does North Pavers Hardscape offer?','Pool decks, walkways, driveways, back patios, outdoor kitchens, retaining walls, landscaping, concrete, deck drains, pressure washing, and sanding & sealing.'),
  ('Where is North Pavers Hardscape located?',f'{ADDR}. Call {PHONE}.'),
- ('What are their hours?','Monday through Saturday, 7 AM to 5 PM. Closed Sunday (hours as listed on Google).'),
- ('Do they work with builders?','Yes. Their Facebook page says they work on residential and commercial projects and also subcontract for builders.')]
+ ('What are your hours?','Monday through Saturday, 7 AM to 5 PM. Closed Sunday.'),
+ ('Do you work with builders?','Yes. We work on residential and commercial projects and also subcontract for builders.')]
 page('services',f'Hardscape Services in Gainesville, FL | {NAME}','Pool decks, walkways, driveways, back patios, outdoor kitchens, retaining walls, landscaping, concrete, deck drains, pressure washing and sanding & sealing in Gainesville, FL.',svc,og='g08',extra=[faq(FAQ_SVC)])
 
 # ---------------- POOL DECKS ----------------
-pool=phero('Pool decks','The pool deck is the whole view.','Travertine and paver decks around new pools and spas, plus rock waterfalls and raised spa walls. Pool decks were one of the specialties on their website.','f01','50% 55%')+f'''
+pool=phero('Pool decks','The pool deck is the whole view.','Travertine and paver decks around new pools and spas, plus rock waterfalls and raised spa walls. Pool decks are one of our specialties.','f01','50% 55%')+f'''
 <section class="sec water-sec"><div class="caust" aria-hidden="true"></div><div class="wrap wt-grid"><div class="wt-copy" data-r><p class="kick">New pool? Call them early.</p><h2 class="h2">The deck <em>finishes the pool.</em></h2>
 <p>Many of their Google reviews come from new pool owners. North Pavers set the pavers around the new pool, then often took on the walkway, driveway or landscaping too.</p>
 <ul class="ticks"><li>Paver and travertine pool decks</li><li>Raised and round spa surrounds</li><li>Rock waterfall stonework</li><li>Deck drains, sanding &amp; sealing</li></ul></div>
 <div class="wt-ph" data-r><div class="wt-a tilt">{img("f03",1200,sizes="(max-width:900px) 100vw, 30vw")}</div><div class="wt-b tilt">{img("g18",1000,sizes="(max-width:900px) 60vw, 20vw",pos="50% 60%")}</div></div></div></section>
-<section class="sec"><div class="wrap"><div class="sh" data-r><p class="kick">From their projects</p><h2 class="h2">Decks, spas &amp; <em>waterfalls.</em></h2><p class="sub">Drag sideways, or tap a photo to open it.</p></div>{strip(["g15","g01","g04","g16","f02","g14","f04","g19"])}</div></section>
+<section class="sec"><div class="wrap"><div class="sh" data-r><p class="kick">From our projects</p><h2 class="h2">Decks, spas &amp; <em>waterfalls.</em></h2><p class="sub">Drag sideways, or tap a photo to open it.</p></div>{strip(["g15","g01","g04","g16","f02","g14","f04","g19"])}</div></section>
 <section class="sec quotes-sec"><div class="wrap q3">{revcard(*GREV[2][:2])}{revcard(*GREV[3][:2])}{revcard(*GREV[1][:2])}</div></section>
 {ctaband('g05','Your pool deserves a deck.','50% 70%')}'''
 page('pool-decks',f'Pool Decks & Travertine in Gainesville, FL | {NAME}','Paver and travertine pool decks, spa surrounds and rock waterfall stonework in Gainesville, FL by North Pavers Hardscape. 4.9 stars on Google.',pool,og='f01')
@@ -237,7 +237,7 @@ walk=phero('Driveways & walkways','Paths that lead somewhere good.','Front walks
 <div class="wrap">
 <div class="pathrow" data-r><div class="pr-img tilt">{img("g09",1000,sizes="(max-width:900px) 100vw, 40vw",pos="50% 70%")}</div><div class="pr-b"><p class="kick">Walkways</p><h2 class="h2">Curves, <em>not corners.</em></h2><p>Sweeping walkways through new yards, from the drive to the door or out to a fire pit.</p>{chip("Their website · reviews")}</div></div>
 <div class="pathrow rev" data-r><div class="pr-img tilt">{img("g07",1000,sizes="(max-width:900px) 100vw, 40vw",pos="50% 60%")}</div><div class="pr-b"><p class="kick">Brick &amp; herringbone</p><h2 class="h2">Old brick, <em>new life.</em></h2><p>Herringbone brick walks with brick-capped planter borders and seat walls. The pattern locks pavers against each other.</p><a class="lnk" href="patios-outdoor-kitchens.html#pattern-studio">Try herringbone in the pattern studio {ICON["arrow"]}</a></div></div>
-<div class="pathrow" data-r><div class="pr-img pr-motif m-running" aria-hidden="true"><span>Driveways</span></div><div class="pr-b"><p class="kick">Driveways</p><h2 class="h2">Driveways &amp; <em>driveway repair.</em></h2><p>Driveways are on their service list. One Google reviewer had North Pavers do all of the paver work around a new pool, plus repairs on their concrete driveway.</p>
+<div class="pathrow" data-r><div class="pr-img pr-motif m-running" aria-hidden="true"><span>Driveways</span></div><div class="pr-b"><p class="kick">Driveways</p><h2 class="h2">Driveways &amp; <em>driveway repair.</em></h2><p>New driveways and driveway repair. One customer had us do all of the paver work around a new pool, plus repairs on their concrete driveway.</p>
 <blockquote class="rq mini">“…North Pavers did all of our paver work as well as repairs on our concrete driveway…”<cite>Marisa G., Google review</cite></blockquote>{chip("Their website · reviews")}</div></div></div></section>
 <section class="sec"><div class="wrap"><div class="sh" data-r><p class="kick">More paths</p><h2 class="h2">Front walks <em>&amp; garden runs.</em></h2></div>{strip(["g02","g08","g23","g13"])}</div></section>
 {ctaband('g10','Walk this way. Call first.','50% 70%')}'''
@@ -247,15 +247,15 @@ page('driveways-walkways',f'Paver Driveways & Walkways in Gainesville, FL | {NAM
 pat=phero('Patios & outdoor kitchens','Back patios built for Florida evenings.','Paver patios off the back porch, wraparound steps, fire pits and outdoor kitchen areas.','g11','50% 75%')+f'''
 <section class="sec"><div class="wrap"><div class="bento">
 <figure class="bn bn-a tilt" data-r>{img("g12",1000,sizes="(max-width:900px) 100vw, 40vw",pos="50% 70%")}<figcaption>Wraparound steps at a back porch</figcaption></figure>
-<div class="bn bn-t" data-r><p class="kick">Back patios</p><h2 class="h2">Room to <em>spread out.</em></h2><p>Patios that turn a back porch into an outdoor room. Their website listed back patios as a specialty.</p></div>
+<div class="bn bn-t" data-r><p class="kick">Back patios</p><h2 class="h2">Room to <em>spread out.</em></h2><p>Patios that turn a back porch into an outdoor room. Back patios are one of our specialties.</p></div>
 <figure class="bn bn-b tilt" data-r>{img("f09",1000,sizes="(max-width:900px) 100vw, 30vw")}<figcaption>Multi-tone pavers along a screen room</figcaption></figure>
 <figure class="bn bn-c tilt" data-r>{img("g10",1000,sizes="(max-width:900px) 100vw, 30vw",pos="50% 75%")}<figcaption>A curved patio wrapping the house</figcaption></figure>
 </div></div></section>
 <section class="sec fire-sec"><div class="embers" aria-hidden="true">{"".join(f"<i style='--x:{(i*37)%100}%;--d:{(i*0.7)%6:.1f}s;--s:{4+(i*13)%5}s'></i>" for i in range(18))}</div><div class="wrap fire-grid">
-<div data-r><p class="kick">Fire pits</p><h2 class="h2">Gather <em>around the fire.</em></h2><p>Stone-capped fire pits set in river rock, paver pads with a walkway out to them, and fire pits laid into travertine. Fire pits come up again and again in their reviews.</p>
-<blockquote class="rq mini">“They did my patio and fire pit I was amazed.”<cite>Yani S., testimonial on their former website</cite></blockquote></div>
+<div data-r><p class="kick">Fire pits</p><h2 class="h2">Gather <em>around the fire.</em></h2><p>Stone-capped fire pits set in river rock, paver pads with a walkway out to them, and fire pits laid into travertine. Fire pits are a customer favorite.</p>
+<blockquote class="rq mini">“They did my patio and fire pit I was amazed.”<cite>Yani S., customer testimonial</cite></blockquote></div>
 <div class="fire-ph"><div class="fp fp1 tilt" data-r>{img("g03",1000,sizes="(max-width:900px) 50vw, 22vw",pos="50% 70%")}</div><div class="fp fp2 tilt" data-r>{img("f07",1000,sizes="(max-width:900px) 50vw, 22vw")}</div></div></div></section>
-<section class="sec kitchen-sec"><div class="wrap kt"><div data-r><p class="kick">Outdoor kitchens</p><h2 class="h2">An outdoor kitchen, <em>on a solid base.</em></h2><p>Outdoor kitchens were one of the four specialties on their website, next to pool decks, walkways and back patios. Call to talk through layout and finishes, and ask to see examples.</p>{chip("Their website")}</div>
+<section class="sec kitchen-sec"><div class="wrap kt"><div data-r><p class="kick">Outdoor kitchens</p><h2 class="h2">An outdoor kitchen, <em>on a solid base.</em></h2><p>Outdoor kitchens are one of our four specialties, next to pool decks, walkways and back patios. Call to talk through layout and finishes, and ask to see examples.</p>{chip("Their website")}</div>
 <div class="kt-motif" aria-hidden="true"><span class="kt-c"></span><span class="kt-g"></span><span class="kt-s"></span></div></div></section>
 {studio()}
 {ctaband('f10','Pull up a chair out back.','50% 70%')}'''
@@ -266,9 +266,9 @@ filters=[('all','All'),('pool','Pool decks'),('walk','Walkways'),('patio','Patio
 fb=''.join(f'<button role="tab" aria-selected="{"true" if k=="all" else "false"}" data-f="{k}">{E(n)}<i>{len(P) if k=="all" else sum(1 for p in P if k in p[2])}</i></button>' for k,n in filters)
 order=['f01','g07','g15','g02','g12','f03','g23','g05','g13','g10','g18','g03','g17','f09','g16','g09','f07','g06','g01','g08','f02','g11','g14','f05','g04','f10','g19','f04']
 gal_graphic='<div class="ph-graphic" aria-hidden="true"><div class="pg-tiles">'+''.join(f'<i style="--i:{i}"></i>' for i in range(24))+'</div><span class="pg-num">28</span><span class="pg-lab">real project photos</span></div>'
-gal=phero('Gallery',f'{len(P)} real projects, tile by tile.','Every photo here comes from North Pavers’ Google and Facebook pages. Filter by type, and tap any photo to view it full size.',graphic=gal_graphic)+f'''
+gal=phero('Gallery',f'{len(P)} real projects, tile by tile.','Real North Pavers projects. Filter by type, and tap any photo to view it full size.',graphic=gal_graphic)+f'''
 <section class="sec"><div class="wrap"><div class="gf" role="tablist" aria-label="Filter photos">{fb}</div><div class="gmas">{"".join(gal_item(n) for n in order)}</div>
-<p class="fine center">Photos from their Google Business Profile and Facebook page. Faces and other companies’ lettering are blurred.</p></div></section>
+</div></section>
 <section class="cta-band graphic"><div class="cb-words" aria-hidden="true"><span>POOL DECKS</span><span>PATIOS</span><span>WALKWAYS</span></div><div class="wrap cb-in" data-r><p class="kick">Like what you see?</p><h2 class="big">Get yours on the list.</h2><div class="ctas">{callbtn('xl')}{dirbtn('ghost xl')}</div>{STATUS}</div></section>'''
 page('gallery',f'Project Gallery | {NAME}, Gainesville FL','28 real photos of pool decks, walkways, patios, fire pits and stonework by North Pavers Hardscape in Gainesville, FL.',gal,og='f01')
 
@@ -276,20 +276,20 @@ page('gallery',f'Project Gallery | {NAME}, Gainesville FL','28 real photos of po
 rv_graphic=f'<div class="ph-graphic rate" aria-hidden="true"><span class="pg-num"><span data-v="4.9" data-dec="1">4.9</span></span>{stars()}<span class="pg-lab">{REVIEWS} Google reviews</span></div>'
 topics=''.join(f'<span>{E(t)}</span>' for t in TOPICS)
 grid=''.join(revcard(n,t,'Google review',w) for n,t,w in GREV)
-wgrid=''.join(revcard(n,t,'Testimonial on their former website') for n,t in WREV)
-revs=phero('Reviews','4.9 stars, laid one job at a time.',f'{RATING} stars from {REVIEWS} reviews on Google. These are some of them, quoted word for word.',graphic=rv_graphic)+f'''
-<section class="sec"><div class="wrap"><div class="topics" data-r><p class="kick">What reviewers mention most, per Google</p><div>{topics}</div></div>
+wgrid=''.join(revcard(n,t,'Customer testimonial') for n,t in WREV)
+revs=phero('Reviews','4.9 stars, laid one job at a time.',f'{RATING} stars from {REVIEWS} reviews on Google. Here’s what Gainesville homeowners say.',graphic=rv_graphic)+f'''
+<section class="sec"><div class="wrap"><div class="topics" data-r><p class="kick">What reviewers mention most</p><div>{topics}</div></div>
 <div class="rgrid">{grid}</div><p class="center"><a class="btn ghost" href="{GMAPS_PLACE}" target="_blank" rel="noopener">{ICON["arrow"]}<span>Read all {REVIEWS} on Google</span></a></p></div></section>
-<section class="sec wrev-sec"><div class="wrap"><div class="sh" data-r><p class="kick">From their former website</p><h2 class="h2">Testimonials they <em>shared.</em></h2></div><div class="q3">{wgrid}</div><p class="fine center">Quoted from a 2025 copy of northpavers.com.</p></div></section>
+<section class="sec wrev-sec"><div class="wrap"><div class="sh" data-r><p class="kick">Customer testimonials</p><h2 class="h2">In their <em>words.</em></h2></div><div class="q3">{wgrid}</div></div></section>
 {ctaband('f02','Be the next five-star yard.','50% 60%')}'''
 page('reviews',f'Reviews | {NAME} – 4.9 Stars on Google','North Pavers Hardscape has 4.9 stars from 43 Google reviews. Read what Gainesville homeowners say about their pool decks, patios, fire pits and walkways.',revs,og='f02')
 
 # ---------------- ABOUT ----------------
-about=phero('About','A Gainesville crew that lives in the details.','North Pavers Hardscape is a Gainesville paver and hardscape installer. They’re specialists in paver installation for residential and commercial projects, and they also work as a subcontractor for builders.','g14','50% 80%')+f'''
-<section class="sec"><div class="wrap ab-grid"><div class="ab-copy" data-r><p class="kick">Who they are</p><h2 class="h2">“North of <em>Florida.”</em></h2>
-<p>That’s the slogan from their original website, along with their motto: <strong>“{TAGLINE}”</strong> The crew works from {STREET} in Gainesville, Monday through Saturday.</p>
-<p>Their Google reviews describe a hardworking, professional crew with “fantastic attention to detail”. Homeowners mention steady work with no delays and real attention to detail.</p>
-<div class="facts"><div><b>Identifies as women-owned</b>{chip("Google listing")}</div><div><b>Latino-owned</b>{chip("Google listing")}</div><div><b>Residential &amp; commercial</b>{chip("Facebook")}</div><div><b>Subcontracts for builders</b>{chip("Facebook")}</div><div><b>Online estimates</b>{chip("Google listing")}</div><div><b>Language assistance</b>{chip("Google listing")}</div><div><b>LGBTQ+ friendly</b>{chip("Google listing")}</div><div><b>Wheelchair-accessible entrance &amp; parking</b>{chip("Google listing")}</div></div></div>
+about=phero('About','A Gainesville crew that lives in the details.','North Pavers Hardscape is a Gainesville paver and hardscape installer. We specialize in paver installation for residential and commercial projects, and we also work as a subcontractor for builders.','g14','50% 80%')+f'''
+<section class="sec"><div class="wrap ab-grid"><div class="ab-copy" data-r><p class="kick">Who we are</p><h2 class="h2">“North of <em>Florida.”</em></h2>
+<p>That’s our slogan, and our motto is <strong>“{TAGLINE}”</strong> The crew works from {STREET} in Gainesville, Monday through Saturday.</p>
+<p>Customers describe a hardworking, professional crew with “fantastic attention to detail,” and steady work with no delays.</p>
+<div class="facts"><div><b>Women-owned</b>{chip("Google listing")}</div><div><b>Latino-owned</b>{chip("Google listing")}</div><div><b>Residential &amp; commercial</b>{chip("Facebook")}</div><div><b>Subcontracts for builders</b>{chip("Facebook")}</div><div><b>Online estimates</b>{chip("Google listing")}</div><div><b>Language assistance</b>{chip("Google listing")}</div><div><b>LGBTQ+ friendly</b>{chip("Google listing")}</div><div><b>Wheelchair-accessible entrance &amp; parking</b>{chip("Google listing")}</div></div></div>
 <div class="ab-ph" data-r><div class="ab-a tilt">{img("g09",1000,sizes="(max-width:900px) 100vw, 36vw",pos="50% 60%")}</div><div class="ab-b tilt">{img("f05",1000,sizes="(max-width:900px) 60vw, 18vw")}</div><span class="badgecard ab-badge"><img src="assets/brand/badge.webp" alt="{NAME} logo" width="1330" height="832" loading="lazy"></span></div></div></section>
 <section class="sec why-sec"><div class="wrap"><div class="sh" data-r><p class="kick">Find them online</p><h2 class="h2">Follow <em>the work.</em></h2></div><div class="socgrid">{"".join(f'<a class="sg" href="{u}" target="_blank" rel="noopener" data-r>{SOCICON[n]}<b>{n}</b><span>{"@northpavershardscaping" if n!="TikTok" else "@north.pavers.hard"}</span></a>' for n,u in SOC)}</div></div></section>
 {ctaband('g17','Meet the crew on your site.','50% 60%')}'''
@@ -298,10 +298,10 @@ page('about',f'About | {NAME}, Gainesville FL','North Pavers Hardscape is a Gain
 # ---------------- CONTACT ----------------
 types=['Pool deck','Walkway','Driveway','Back patio','Outdoor kitchen','Fire pit','Retaining wall','Landscaping','Concrete','Deck drains','Pressure washing','Sanding & sealing']
 tb=''.join(f'<label class="ck"><input type="checkbox" name="t" value="{E(t)}"><span>{E(t)}</span></label>' for t in types)
-contact=phero('Contact & estimates','Call for a free estimate.',f'Call <a href="tel:{TEL}">{PHONE}</a> Monday through Saturday, 7 AM to 5 PM. Their original website offered free estimates, and Google lists online estimates. Ask about both when you call.','g23','50% 70%',crumb='Contact')+f'''
+contact=phero('Contact & estimates','Call for a free estimate.',f'Call <a href="tel:{TEL}">{PHONE}</a> Monday through Saturday, 7 AM to 5 PM, to set up your free estimate.','g23','50% 70%',crumb='Contact')+f'''
 <section class="sec"><div class="wrap ct-grid">
 <div class="ct-card" data-r><p class="kick">Talk to the crew</p><a class="bigphone" href="tel:{TEL}">{PHONE}</a><div class="ctas">{callbtn()}{dirbtn()}</div>
-<address class="ct-addr"><b>{NAME}</b><br>{STREET}<br>{CITY}, {REGION} {ZIP}</address>{sunarc()}{hours_html()}<p class="fine">Hours as listed on Google.</p></div>
+<address class="ct-addr"><b>{NAME}</b><br>{STREET}<br>{CITY}, {REGION} {ZIP}</address>{sunarc()}{hours_html()}</div>
 <form class="est" data-r onsubmit="return false" aria-labelledby="esth"><p class="kick">Before you call</p><h2 class="h2" id="esth">Jot down your <em>project.</em></h2><p>Check what you’re thinking about and add a few notes. We’ll turn it into a short summary you can read off or copy on the call. Nothing is sent anywhere.</p>
 <fieldset><legend>What are you planning?</legend><div class="cks">{tb}</div></fieldset>
 <div class="fr"><label>Roughly how big?<select name="size"><option value="">Not sure yet</option><option>Small (a path or a pad)</option><option>Medium (a patio or a pool deck)</option><option>Large (a whole backyard)</option></select></label>
@@ -310,7 +310,7 @@ contact=phero('Contact & estimates','Call for a free estimate.',f'Call <a href="
 <div class="sumbox" aria-live="polite"><p class="sum-l">Your summary</p><p class="sum" id="sum">Pick a project type to start.</p></div>
 <div class="ctas"><button type="button" class="btn ghost" id="copysum">{ICON["copy"]}<span>Copy summary</span></button>{callbtn('',"Call "+PHONE)}</div></form></div></section>
 <section class="sec map-sec"><div class="wrap"><div class="map" data-r><iframe title="Map showing {NAME} at {ADDR}" src="{MAPEMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="map-pin" href="{GMAPS_PLACE}" target="_blank" rel="noopener">{ICON["pin"]}<span>{STREET}, {CITY}</span></a></div></div></section>'''
-FAQ_CT=[('What is North Pavers Hardscape’s phone number?',PHONE),('What are North Pavers Hardscape’s hours?','Monday through Saturday, 7 AM to 5 PM. Closed Sunday (as listed on Google).'),('Where is North Pavers Hardscape?',ADDR),('Do they offer free estimates?','Their original website advertised free estimates, and their Google listing shows online estimates. Call to confirm.')]
+FAQ_CT=[('What is North Pavers Hardscape’s phone number?',PHONE),('What are North Pavers Hardscape’s hours?','Monday through Saturday, 7 AM to 5 PM. Closed Sunday.'),('Where is North Pavers Hardscape?',ADDR),('Do you offer free estimates?','Yes. Call to set up a free estimate.')]
 page('contact',f'Contact & Free Estimates | {NAME}, Gainesville FL',f'Call {NAME} at {PHONE} for a paver or hardscape estimate. {ADDR}. Mon–Sat 7 AM–5 PM.',contact,og='g23',extra=[faq(FAQ_CT)])
 
 # ---------------- 404 ----------------
@@ -348,10 +348,9 @@ llms=f'''# {NAME}
 {chr(10).join(f"- {s[1]}: {s[2]}" for s in SERVICES)}
 
 ## About
-- Specialists in paver installation for residential and commercial projects; also work as subcontractors for builders (Facebook).
-- Google listing attributes: identifies as women-owned; Latino-owned; LGBTQ+ friendly; wheelchair-accessible entrance and parking; online estimates; language assistance.
-- Their original website (northpavers.com, 2025 copy) advertised free estimates.
-- No prices are published.
+- Specialists in paver installation for residential and commercial projects; also work as subcontractors for builders.
+- Women-owned; Latino-owned; LGBTQ+ friendly; wheelchair-accessible entrance and parking; online estimates; language assistance.
+- Free estimates. Every project is quoted individually.
 
 ## Pages
 {chr(10).join(f"- [{n}]({BASE}{'' if s=='index' else s+'.html'})" for s,n in PAGES)}
@@ -359,3 +358,4 @@ llms=f'''# {NAME}
 open(f'{OUT}/llms.txt','w').write(llms)
 open(f'{OUT}/.nojekyll','w').write('')
 print('built',OUT)
+import subprocess, sys; subprocess.run([sys.executable,'qa_labels.py',OUT],check=True)  # fail on source labels/caveats

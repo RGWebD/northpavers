@@ -20,7 +20,7 @@ SERVICES=[
  ('walkways','Walkways','Front walks, garden paths and side-yard runs that tie the whole yard together.','driveways-walkways.html'),
  ('driveways','Driveways','Paver driveways, plus repair work on concrete driveways.','driveways-walkways.html'),
  ('back-patios','Back Patios','Paver patios off the back porch, built for grilling, lounging and gathering.','patios-outdoor-kitchens.html'),
- ('outdoor-kitchens','Outdoor Kitchens','Outdoor kitchen areas listed among their specialties.','patios-outdoor-kitchens.html'),
+ ('outdoor-kitchens','Outdoor Kitchens','Outdoor kitchen areas built on a solid paver base.','patios-outdoor-kitchens.html'),
  ('retaining-walls','Retaining Walls','Retaining walls to hold grade, frame beds and shape a sloped yard.','services.html#retaining-walls'),
  ('landscaping','Landscaping','Landscape work around the hardscape so the finished yard looks complete.','services.html#landscaping'),
  ('concrete','Concrete','Concrete work, including driveway repairs.','services.html#concrete'),
